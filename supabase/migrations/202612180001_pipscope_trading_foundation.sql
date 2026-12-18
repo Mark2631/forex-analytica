@@ -144,14 +144,20 @@ alter table public.open_positions enable row level security;
 alter table public.execution_logs enable row level security;
 alter table public.risk_settings enable row level security;
 
-create policy "users manage own trading accounts" on public.trading_accounts for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "users view own trading accounts" on public.trading_accounts for select using (auth.uid() = user_id);
+create policy "users create own trading accounts" on public.trading_accounts for insert with check (auth.uid() = user_id);
 create policy "users view own bridge devices" on public.bridge_devices for select using (auth.uid() = user_id);
 create policy "users view own instruments" on public.instruments for select using (exists(select 1 from public.trading_accounts a where a.id=account_id and a.user_id=auth.uid()));
-create policy "users manage own signals" on public.trade_signals for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-create policy "users manage own trade orders" on public.trade_orders for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "users view own signals" on public.trade_signals for select using (auth.uid() = user_id);
+create policy "users create own signals" on public.trade_signals for insert with check (auth.uid() = user_id);
+create policy "users view own trade orders" on public.trade_orders for select using (auth.uid() = user_id);
+create policy "users create own trade proposals" on public.trade_orders for insert with check (auth.uid() = user_id and status in ('draft','pending_approval'));
+-- No browser UPDATE/DELETE policy: approval and execution state transitions belong to trusted Edge Functions only.
 create policy "users view own positions" on public.open_positions for select using (exists(select 1 from public.trading_accounts a where a.id=account_id and a.user_id=auth.uid()));
 create policy "users view own execution logs" on public.execution_logs for select using (auth.uid() = user_id);
-create policy "users manage own risk settings" on public.risk_settings for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "users view own risk settings" on public.risk_settings for select using (auth.uid() = user_id);
+create policy "users create own risk settings" on public.risk_settings for insert with check (auth.uid() = user_id);
+create policy "users update own risk settings" on public.risk_settings for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 create index trade_orders_claim_idx on public.trade_orders(status, created_at) where status='approved';
 create index instruments_account_symbol_idx on public.instruments(account_id, broker_symbol);
