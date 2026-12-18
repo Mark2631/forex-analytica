@@ -16,7 +16,7 @@ React + TypeScript + Vite. Run npm install, then npm run dev. Validate with npm 
 - Deriv MT5 execution must happen through an Expert Advisor in the desktop terminal; Deriv's account-management APIs do not place MT5 trades.
 
 ## Research and architecture
-See docs/DERIV-MT5-RESEARCH.md and docs/ARCHITECTURE.md.
+See docs/DERIV-MT5-RESEARCH.md, docs/ARCHITECTURE.md and supabase/migrations.
 
 ## Safety
 Demo-first. Manual approval is mandatory. Never commit account passwords, bridge tokens, API secrets or Supabase service-role keys.
