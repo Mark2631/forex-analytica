@@ -3,12 +3,12 @@
   "short_name": "PipScope",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0f15",
+  "background_color": "#0b1118",
   "theme_color": "#0a0f15",
-  "description": "A focused foreign-exchange market analysis terminal.",
+  "description": "Market intelligence and controlled trade execution.",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/pipscope-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
